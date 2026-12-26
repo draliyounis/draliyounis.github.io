@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة الملزمة | دكتور علي يونس</title>
+<meta name="description" content="معاينة صفحات من ملازم د. علي يونس قبل الطلب.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07194a;--gold:#f0b429;--gold2:#ffd97a;--txt:#e9edf5;--mut:#a9b6d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Cairo',sans-serif;background:radial-gradient(circle at 25% 5%,#1f58d6 0,transparent 55%),radial-gradient(circle at 85% 95%,#5a3a08 0,transparent 45%),var(--ink);color:var(--txt);display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid rgba(240,180,41,.25);flex-wrap:wrap}
+.ttl{font-weight:800;font-size:1.05rem}
+.ttl small{display:block;color:var(--mut);font-weight:400;font-size:.78rem;margin-top:2px}
+.hbtn{color:var(--gold2);text-decoration:none;font-size:.85rem;font-weight:700;border:1px solid rgba(240,180,41,.45);border-radius:20px;padding:5px 14px;white-space:nowrap}
+.hbtn:hover{background:rgba(240,180,41,.12);color:#fff}
+main{flex:1;display:flex;flex-direction:column;min-height:0;padding:14px 12px 16px;gap:10px}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+.sheet{flex:1;height:100%;min-width:0;border-radius:8px;background:center/contain no-repeat;touch-action:none;cursor:zoom-in;filter:drop-shadow(0 16px 40px rgba(0,0,0,.55))}
+.sheet.zoom{cursor:grab;background-size:190% auto;background-position:50% 0;transition:none}
+.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(240,180,41,.5);background:rgba(7,25,74,.82);color:var(--gold2);font-size:1.35rem;line-height:1;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+#prev{right:2px}
+#next{left:2px}
+.nav:hover{background:rgba(240,180,41,.2);color:#fff}
+.nav:disabled{opacity:.3;cursor:default}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.counter{color:var(--mut);font-size:.85rem}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:thin}
+.thumbs button{flex:0 0 auto;width:52px;height:70px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:#fff center/contain no-repeat;cursor:pointer;opacity:.6;transition:.2s;padding:0}
+.thumbs button.on{opacity:1;border-color:var(--gold);box-shadow:0 0 0 2px rgba(240,180,41,.35)}
+.order{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--gold),#c9822a);color:#1a1205;text-decoration:none;font-weight:800;padding:14px;border-radius:40px;font-size:1.05rem;box-shadow:0 8px 30px #e0a84a40}
+.order svg{width:22px;height:22px;fill:#1a1205}
+.order:hover{filter:brightness(1.06)}
+.note{text-align:center;color:var(--mut);font-size:.74rem;line-height:1.7}
+@media(max-width:560px){
+  header{padding:10px 12px}
+  .ttl{font-size:.95rem}
+  main{padding:10px 8px 12px;gap:8px}
+  .nav{width:34px;height:34px;font-size:1.05rem}
+  .thumbs button{width:44px;height:60px}
+}
+@media(min-width:900px){
+  main{display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:minmax(0,1fr);gap:16px;padding:16px 20px 18px}
+  .stage{grid-column:1;grid-row:1}
+  .side{grid-column:2;grid-row:1}
+  .thumbs{flex-wrap:wrap;overflow:visible}
+  .thumbs button{width:58px;height:78px}
+  .bar{flex-direction:column;align-items:flex-start;gap:2px}
+  .order{margin-top:auto}
+  .note{text-align:right;margin-top:2px}
+}
+@media print{body{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl" id="ttl">معاينة الملزمة<small id="sub"></small></div>
+  <a class="hbtn" href="index.html">الموقع</a>
+</header>
+<main>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="السابق">›</button>
+    <div class="sheet" id="sheet" role="img" aria-label="صفحة من الملزمة"></div>
+    <button class="nav" id="next" aria-label="التالي">‹</button>
+  </div>
+  <div class="side">
+  <div class="bar">
+    <span class="counter" id="counter"></span>
+    <span class="counter" id="hint">دوس على الصفحة للتكبير</span>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+  <a class="order" id="order" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    اطلب الملزمة على واتساب
+  </a>
+  <p class="note">الصفحات دي جزء صغير من الملزمة. الملزمة كاملة بتتسلم ورقية أو PDF، والسعر بيتفق عليه على واتساب.</p>
+  </div>
+</main>
+<script>
+var BOOKLETS = {
+  "tahrid": {
+    "title": "ملزمة التحريض الشرطي",
+    "sub": "القانون الجنائي — دبلوم القانون العام، الترم الأول",
+    "pages": [
+      "tahrid-p1.jpg",
+      "tahrid-p2.jpg",
+      "tahrid-p3.jpg",
+      "tahrid-p4.jpg",
+      "tahrid-p5.jpg",
+      "tahrid-p6.jpg"
+    ],
+    "order": "https://wa.me/201147219593?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D8%B1%D9%8A%D8%B6%20%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D9%8A%20-%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%20-%20%D8%AF%D8%A8%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85"
+  },
+  "tarikh": {
+    "title": "تاريخ القانون",
+    "sub": "دبلوم القانون الخاص، الترم الأول — مراجعة نهائية",
+    "pages": [
+      "pv-tarikh-1.jpg",
+      "pv-tarikh-2.jpg"
+    ],
+    "order": "https://wa.me/201147219593?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20-%20%D8%AF%D8%A8%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5"
+  },
+  "fiqh": {
+    "title": "المدخل في دراسة الفقه الإسلامي",
+    "sub": "دبلوم القانون الخاص، الترم الأول",
+    "pages": [
+      "pv-fiqh-1.jpg",
+      "pv-fiqh-2.jpg",
+      "pv-fiqh-3.jpg"
+    ],
+    "order": "https://wa.me/201147219593?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D8%AE%D9%84%20%D9%81%D9%8A%20%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D8%A7%D9%84%D9%81%D9%82%D9%87%20%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A%20-%20%D8%AF%D8%A8%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5"
+  },
+  "hquq": {
+    "title": "حق المؤلف والحقوق المجاورة",
+    "sub": "دبلوم القانون الخاص — مقرر فقط",
+    "pages": [
+      "pv-hquq-1.jpg",
+      "pv-hquq-2.jpg",
+      "pv-hquq-3.jpg"
+    ],
+    "order": "https://wa.me/201147219593?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%20%D8%AD%D9%82%20%D8%A7%D9%84%D9%85%D8%A4%D9%84%D9%81%20%D9%88%D8%A7%D9%84%D8%AD%D9%82%D9%88%D9%82%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%88%D8%B1%D8%A9%20-%20%D8%AF%D8%A8%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5"
+  },
+  "khabir": {
+    "title": "المسئولية المدنية للخبير القضائي",
+    "sub": "دبلوم القانون الخاص — مقرر فقط",
+    "pages": [
+      "pv-khabir-1.jpg",
+      "pv-khabir-2.jpg",
+      "pv-khabir-3.jpg"
+    ],
+    "order": "https://wa.me/201147219593?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%A6%D9%88%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A%D8%A9%20%D9%84%D9%84%D8%AE%D8%A8%D9%8A%D8%B1%20%D8%A7%D9%84%D9%82%D8%B6%D8%A7%D8%A6%D9%8A%20-%20%D8%AF%D8%A8%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5"
+  },
+  "elm": {
+    "title": "علم العقاب",
+    "sub": "دبلوم العلوم الجنائية، الترم الأول — مادة اختيارية",
+    "pages": [
+      "pv-elm-1.jpg",
+      "pv-elm-2.jpg"
+    ],
+    "order": "https://wa.me/201147219593?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%20%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%A8%20-%20%D8%AF%D8%A8%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9"
+  },
+  "ijraat": {
+    "title": "الإجراءات الجنائية — حقوق المشتبه فيه",
+    "sub": "دبلوم العلوم الجنائية، الترم الأول — مع التعمق",
+    "pages": [
+      "pv-ijr-1.jpg"
+    ],
+    "order": "https://wa.me/201147219593?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%84%D8%B2%D9%85%D8%A9%20%D8%A7%D9%84%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9%20-%20%D8%AF%D8%A8%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%B9%D9%84%D9%88%D9%85%20%D8%A7%D9%84%D8%AC%D9%86%D8%A7%D8%A6%D9%8A%D8%A9"
+  }
+};
+var key = (location.search.match(/[?&]b=([\w-]+)/) || [])[1] || 'tahrid';
+var B = BOOKLETS[key] || BOOKLETS.tahrid;
+var i = 0;
+document.getElementById('ttl').firstChild.nodeValue = B.title;
+document.getElementById('sub').textContent = B.sub;
+document.getElementById('order').href = B.order;
+var sheet = document.getElementById('sheet'), thumbs = document.getElementById('thumbs'),
+    counter = document.getElementById('counter'),
+    prev = document.getElementById('prev'), next = document.getElementById('next');
+B.pages.forEach(function(src, k){
+  var b = document.createElement('button');
+  b.style.backgroundImage = 'url("' + src + '")';
+  b.setAttribute('aria-label', 'صفحة ' + (k+1));
+  b.onclick = function(){ go(k); };
+  thumbs.appendChild(b);
+});
+function go(n){
+  i = Math.max(0, Math.min(B.pages.length - 1, n));
+  sheet.style.backgroundImage = 'url("' + B.pages[i] + '")';
+  counter.textContent = 'صفحة ' + (i+1) + ' من ' + B.pages.length;
+  prev.disabled = i === 0;
+  next.disabled = i === B.pages.length - 1;
+  [].forEach.call(thumbs.children, function(c, k){ c.className = k === i ? 'on' : ''; });
+  var on = thumbs.children[i];
+  if(on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'center'});
+}
+prev.onclick = function(){ go(i-1); };
+next.onclick = function(){ go(i+1); };
+document.addEventListener('keydown', function(e){
+  if(e.key === 'ArrowLeft') go(i+1);
+  if(e.key === 'ArrowRight') go(i-1);
+});
+document.addEventListener('contextmenu', function(e){
+  if(e.target.closest('.sheet') || e.target.closest('.thumbs')) e.preventDefault();
+});
+document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+window.addEventListener('beforeprint', function(){ document.body.style.display = 'none'; });
+window.addEventListener('afterprint', function(){ document.body.style.display = ''; });
+var z=false, px=50, py=0, drag=false, moved=false, sx=0, sy=0, bx=0, by=0;
+function clamp(v){ return Math.max(0, Math.min(100, v)); }
+function apply(){
+  sheet.classList.toggle('zoom', z);
+  sheet.style.backgroundPosition = z ? (px+'% '+py+'%') : '';
+  document.getElementById('hint').textContent = z ? 'اسحب للتحرك · دوس للتصغير' : 'دوس على الصفحة للتكبير';
+}
+sheet.addEventListener('pointerdown', function(e){
+  if(!z) return; drag = true; moved = false; sx = e.clientX; sy = e.clientY; bx = px; by = py;
+  try{ sheet.setPointerCapture(e.pointerId); }catch(_){}
+});
+sheet.addEventListener('pointermove', function(e){
+  if(!drag) return;
+  var dx = e.clientX - sx, dy = e.clientY - sy;
+  if(Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+  px = clamp(bx - dx / Math.max(1, sheet.clientWidth) * 90);
+  py = clamp(by - dy / Math.max(1, sheet.clientHeight) * 90);
+  apply();
+});
+sheet.addEventListener('pointerup', function(){ drag = false; });
+sheet.addEventListener('pointercancel', function(){ drag = false; });
+sheet.addEventListener('click', function(){
+  if(moved){ moved = false; return; }
+  z = !z; if(z){ px = 50; py = 0; } apply();
+});
+go(0);
+apply();
+</script>
+</body>
+</html>
